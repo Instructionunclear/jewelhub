@@ -1,0 +1,27 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: jewelhub-db
+    environment:
+      MYSQL_ROOT_PASSWORD: rootroot
+      MYSQL_DATABASE: jewelhub
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - mysql_data:/var/lib/mysql
+
+  app:
+    build: .
+    container_name: jewelhub-app
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    environment:
+      - DB_URL=jdbc:mysql://db:3306/jewelhub
+      - DB_USER=root
+      - DB_PASS=rootroot
+
+volumes:
+  mysql_data:
